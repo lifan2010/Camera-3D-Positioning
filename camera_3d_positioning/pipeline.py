@@ -19,20 +19,28 @@ class PositioningPipeline:
         self.detector = detector or DemoCenterBoxDetector()
 
     def _group_key(self, det: Detection) -> str:
-        # 推荐多目标场景显式提供 target_id，避免同类目标被错误合并。
         return f"{det.label}:{det.target_id}" if det.target_id else det.label
 
-    def _collect_detections(self, cameras: List[Camera]) -> Dict[str, List[Tuple[Camera, Detection]]]:
+    def _collect_detections(
+        self,
+        cameras: List[Camera],
+        camera_images: Optional[Dict[str, object]] = None,
+    ) -> Dict[str, List[Tuple[Camera, Detection]]]:
         grouped: Dict[str, List[Tuple[Camera, Detection]]] = defaultdict(list)
         for cam in cameras:
-            detections = cam.detections if cam.detections is not None else self.detector.detect(cam.camera_id)
+            image = (camera_images or {}).get(cam.camera_id)
+            detections = cam.detections if cam.detections is not None else self.detector.detect(cam.camera_id, image=image)
             for det in detections:
                 det.source_camera = cam.camera_id
                 grouped[self._group_key(det)].append((cam, det))
         return grouped
 
-    def estimate_targets_3d(self, cameras: List[Camera]) -> List[Target3D]:
-        grouped = self._collect_detections(cameras)
+    def estimate_targets_3d(
+        self,
+        cameras: List[Camera],
+        camera_images: Optional[Dict[str, object]] = None,
+    ) -> List[Target3D]:
+        grouped = self._collect_detections(cameras, camera_images=camera_images)
         targets: List[Target3D] = []
 
         for _, obs in grouped.items():
@@ -97,8 +105,13 @@ class PositioningPipeline:
             )
         return commands
 
-    def run(self, cameras: List[Camera], gimbal_position: List[float]) -> dict:
-        targets = self.estimate_targets_3d(cameras)
+    def run(
+        self,
+        cameras: List[Camera],
+        gimbal_position: List[float],
+        camera_images: Optional[Dict[str, object]] = None,
+    ) -> dict:
+        targets = self.estimate_targets_3d(cameras, camera_images=camera_images)
         commands = self.compute_gimbal_commands(targets, gimbal_position)
         return {
             "recognized_targets": [
