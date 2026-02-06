@@ -1,0 +1,14 @@
+{
+  "cameras": [
+    {
+      "id": "cam_1",
+      "position": [0.0, 0.0, 2.0],
+      "rotation_wc": [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+      "intrinsic": {"fx": 1000.0, "fy": 1000.0, "cx": 640.0, "cy": 360.0},
+      "detections": [
+        {"label": "person", "confidence": 0.93, "bbox_xyxy": [580, 180, 700, 860]}
+      ]
+    }
+  ],
+  "gimbal_position": [0.0, 0.0, 1.0]
+}

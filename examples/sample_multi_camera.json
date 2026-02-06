@@ -1,0 +1,23 @@
+{
+  "cameras": [
+    {
+      "id": "cam_left",
+      "position": [-1.0, 0.0, 2.0],
+      "rotation_wc": [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+      "intrinsic": {"fx": 900.0, "fy": 900.0, "cx": 640.0, "cy": 360.0},
+      "detections": [
+        {"target_id": "t-001", "label": "person", "confidence": 0.89, "bbox_xyxy": [640, 220, 730, 880]}
+      ]
+    },
+    {
+      "id": "cam_right",
+      "position": [1.0, 0.0, 2.0],
+      "rotation_wc": [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+      "intrinsic": {"fx": 900.0, "fy": 900.0, "cx": 640.0, "cy": 360.0},
+      "detections": [
+        {"target_id": "t-001", "label": "person", "confidence": 0.92, "bbox_xyxy": [550, 220, 640, 880]}
+      ]
+    }
+  ],
+  "gimbal_position": [0.0, 0.0, 1.0]
+}
